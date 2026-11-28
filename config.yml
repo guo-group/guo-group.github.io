@@ -126,6 +126,12 @@ team:
         Rutgers Biological Sciences c/o 2029
       email: lc1414 [at] rutgers [dot] edu
 
+    - name: Zachary McGee
+      image: zach.jpg
+      bio: |
+        Rutgers CBE c/o 2027
+      email: zem13 [at] rutgers [dot] edu
+
   alums:
     - name: Bisneili Amaya (U. of Notre Dame CBE), summer visiting undergraduate, 2026
     - name: Samiyah Siddiqui, graduate research assistant, 2024-2025
@@ -155,6 +161,11 @@ prospective_students:
 
 # News items
 news:
+  - date: 2026-11-10
+    content: >
+      Mansi and Ashley give talks at the AIChE Annual Meeting in Minneapolis.
+    photos: 
+      - path: 2026_nov_aiche.jpg
   - date: 2026-10-27
     content: > 
       Kaelyn presents a poster and Mansi gives a talk at the annual Rutgers CBE Graduate Student Symposium. 
