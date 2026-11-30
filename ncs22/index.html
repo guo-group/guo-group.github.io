@@ -61,8 +61,18 @@
       white-space: nowrap;
     }
     .hero p { margin: 0.45rem 0 0; color: rgba(255,255,255,0.9); }
+	.hero a {
+	  color: inherit;                              
+	  text-decoration: underline;
+	  text-decoration-color: rgba(255,255,255,0.5); 
+	  text-decoration-thickness: 0.08em;
+	  text-underline-offset: 0.18em;
+	  white-space: nowrap;                       
+	}
+	.hero a:hover { text-decoration-color: #fff; }
+	.hero a:focus-visible { outline-color: #fff; }
 
-    .layout { display: grid; grid-template-columns: 170px 1fr; gap: 3rem; padding-top: 3rem; }
+	.layout { display: grid; grid-template-columns: 170px 1fr; gap: 3rem; padding-top: 3rem; }
 
     nav { position: sticky; top: 2rem; align-self: start; }
     nav a {
@@ -204,7 +214,8 @@
     <header class="hero">
       <div>
         <h1>The 22nd Northeast Complex Fluids and Soft Matter Workshop</h1>
-        <p>Thursday, January 14, 2027 · Fiber Optics Research Building, Rutgers University</p>
+		<p>Thursday, January 14, 2027 · Fiber Optics Research Building, Rutgers University · <a href="https://go.rutgers.edu/ncs22">go.rutgers.edu/ncs22</a>
+		</p>
       </div>
     </header>
 
