@@ -55,6 +55,15 @@ talks:
     speaker: Ashley (11/10) and Mansi (11/11)
     title: 
     venue: talks at AIChE Annual Meeting (Minneapolis MN)
+  - date: 2027-1-14
+    speaker: The 22nd Northeast Complex Fluids and Soft Matter Workshop (<a href="https://go.rutgers.edu/ncs22">NCS22</a>)
+    title: 
+    venue: Rutgers University
+  - date: 2027-2-23
+    speaker: Mansi
+    title:
+    venue: poster at BPS Annual Meeting (Philadelphia PA)
+
 
 # Team members
 team:
@@ -98,20 +107,6 @@ team:
   ms_students: []
 
   undergraduates:
-    - name: Brianna Fea
-      image: bri.jpg
-      bio: |
-        2024-2025 Aresty Research Assistant
-        Rutgers CBE c/o 2027
-      email: bzf1 [at] rutgers [dot] edu
-
-    - name: Jean Chen
-      image: jean.jpg
-      bio: |
-        2025-2026 Aresty Research Assistant
-        Rutgers CBE c/o 2028
-      email: jc3188 [at] rutgers [dot] edu
-
     - name: Sophia Carlson
       image: sophia.jpg
       bio: |
@@ -133,6 +128,8 @@ team:
       email: zem13 [at] rutgers [dot] edu
 
   alums:
+    - name: Brianna Fea, Aresty Research Assistant, 2024-2026
+    - name: Jean Chen, Aresty Research Assistant, 2025-2026
     - name: Bisneili Amaya (U. of Notre Dame CBE), summer visiting undergraduate, 2026
     - name: Samiyah Siddiqui, graduate research assistant, 2024-2025
     - name: Julietta Straviou (Georgia Tech CBE), summer visiting undergraduate, 2025
