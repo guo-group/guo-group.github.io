@@ -12,7 +12,8 @@
       --text: #222;
       --muted: #6a6a65;
       --rule: #e6e4dd;
-      --accent: #7d7a45;   /* olive, from the registration form */
+      --accent: #7d7a45;  
+      --link: #6b6838;    
       --serif: "Source Serif 4", "Source Serif Pro", Georgia, "Times New Roman", serif;
     }
     * { box-sizing: border-box; }
@@ -29,9 +30,15 @@
     a { color: var(--accent); text-decoration: none; }
     a:hover { text-decoration: underline; }
 
-	.wrap { max-width: 1040px; margin: 0 auto; padding: 2rem 1.5rem 3rem; }
+    a:focus-visible {
+      outline: 2px solid var(--link);
+      outline-offset: 2px;
+      border-radius: 2px;
+    }
 
-    /* Banner with title on top */
+    .wrap { max-width: 1040px; margin: 0 auto; padding: 2rem 1.5rem 3rem; }
+
+    /* ---------- Banner ---------- */
     .hero {
       position: relative;
       isolation: isolate;
@@ -42,37 +49,38 @@
       padding: 2rem;
       color: #fff;
     }
-    .hero::before {               /* the image, with the yellow taken out */
+    .hero::before {  /* the image, with the yellow taken out */
       content: "";
       position: absolute; inset: 0; z-index: -2;
       background: #cfcfca url("hero.png") center / cover no-repeat;
       filter: saturate(0.25) brightness(1.03) contrast(1.05);
     }
-    .hero::after {                /* dark fade so the text is readable */
+    .hero::after {   /* dark fade so the text is readable */
       content: "";
       position: absolute; inset: 0; z-index: -1;
       background: linear-gradient(to top, rgba(20,20,15,0.72) 0%, rgba(20,20,15,0.25) 55%, rgba(20,20,15,0) 100%);
     }
     .hero h1 {
       margin: 0;
-      font-size: clamp(1.1rem, 2.6vw, 1.75rem);  /* shrinks to stay on one line */
+      font-size: clamp(1.1rem, 2.6vw, 1.75rem);
       font-weight: 600;
       line-height: 1.2;
       white-space: nowrap;
     }
     .hero p { margin: 0.45rem 0 0; color: rgba(255,255,255,0.9); }
-	.hero a {
-	  color: inherit;                              
-	  text-decoration: underline;
-	  text-decoration-color: rgba(255,255,255,0.5); 
-	  text-decoration-thickness: 0.08em;
-	  text-underline-offset: 0.18em;
-	  white-space: nowrap;                       
-	}
-	.hero a:hover { text-decoration-color: #fff; }
-	.hero a:focus-visible { outline-color: #fff; }
+    .hero a {
+      color: inherit;
+      text-decoration: underline;
+      text-decoration-color: rgba(255,255,255,0.5);
+      text-decoration-thickness: 0.08em;
+      text-underline-offset: 0.18em;
+      white-space: nowrap;
+    }
+    .hero a:hover { text-decoration-color: #fff; }
+    .hero a:focus-visible { outline-color: #fff; }
 
-	.layout { display: grid; grid-template-columns: 170px 1fr; gap: 3rem; padding-top: 3rem; }
+    /* ---------- Layout and sidebar ---------- */
+    .layout { display: grid; grid-template-columns: 170px 1fr; gap: 3rem; padding-top: 3rem; }
 
     nav { position: sticky; top: 2rem; align-self: start; }
     nav a {
@@ -83,6 +91,7 @@
     nav a:hover { color: var(--text); text-decoration: none; }
     nav a.active { color: var(--text); font-weight: 600; }
 
+    /* ---------- Content ---------- */
     main { min-width: 0; }
     section { margin-bottom: 3.25rem; scroll-margin-top: 2rem; }
     h2 {
@@ -97,9 +106,32 @@
     ul.plain li { margin-bottom: 0.25rem; }
     .muted { color: var(--muted); }
 
-    /* Speakers */
+    /* Links in the page content */
+    main a {
+      color: var(--link);
+      text-decoration: underline;
+      text-decoration-thickness: 0.08em;
+      text-underline-offset: 0.18em; 
+    }
+    main a:hover { text-decoration-thickness: 0.14em; }
+
+    /* ---------- Photo (floated in Registration) ---------- */
+    #registration { display: flow-root; }  
+    .photo {
+      float: right;
+      width: 320px;
+      margin: 0.3rem 0 1rem 2rem;
+    }
+    .photo img {
+      display: block;
+      width: 100%;
+      height: auto;
+      border-radius: 6px;
+    }
+
+    /* ---------- Speakers ---------- */
     .speakers { list-style: none; margin: 0; padding: 0; }
-	.speakers li {
+    .speakers li {
       display: flex;
       align-items: center;
       gap: 1.4rem;
@@ -137,31 +169,40 @@
       margin-left: 0.6rem;
     }
 
-    /* Program */
+    /* ---------- Schedule ---------- */
     .program { display: grid; grid-template-columns: 170px 1fr; row-gap: 0.9rem; column-gap: 1.5rem; }
     .program .time { color: var(--muted); font-variant-numeric: tabular-nums; }
     .program .room { color: var(--muted); }
 
-    /* Map */
+    /* ---------- Map ---------- */
     .map { width: 100%; height: 320px; border: 0; display: block; margin: 0.5rem 0 0.75rem; }
 
-    /* Contact */
+    /* ---------- Organizers ---------- */
     .contacts { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 1.5rem; }
     .contacts p { margin: 0; }
 
+    /* ---------- Footer ---------- */
     footer {
       border-top: 1px solid var(--rule);
       padding-top: 1.5rem;
       color: var(--muted);
     }
     footer p { margin: 0; }
+    .hosted-by { display: flex; align-items: center; gap: 1rem; flex-wrap: wrap; margin-top: 1.5rem; }
+    .hosted-by span { font-size: 0.85rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
+    .hosted-by a { text-decoration: none; }
+    .hosted-by img { display: block; height: 44px; width: auto; max-width: 100%; }
 
+    /* ---------- Tablets: stack the photo ---------- */
+    @media (max-width: 960px) {
+      .photo { float: none; width: 100%; max-width: 400px; margin: 0 0 1.25rem; }
+      /* To hide the photo on small screens instead, use:  .photo { display: none; } */
+    }
 
-
+    /* ---------- Phones ---------- */
     @media (max-width: 720px) {
       body { font-size: 17px; }
-      .topbar { height: 68px; }
-      .topbar img { height: 38px; }
+      .wrap { padding-top: 1rem; }
       .hero { height: 230px; padding: 1.25rem; }
       .hero h1 { font-size: 1.4rem; white-space: normal; }
       .hero p { font-size: 0.92rem; }
@@ -175,37 +216,11 @@
       nav a { white-space: nowrap; padding: 0; }
       section { scroll-margin-top: 4rem; }
       h2 { font-size: 1.25rem; }
-	  .avatar { width: 68px; height: 68px; font-size: 1.1rem; }
+      .avatar { width: 68px; height: 68px; font-size: 1.1rem; }
       .program { grid-template-columns: 1fr; row-gap: 0.1rem; }
       .program .event { margin-bottom: 0.9rem; }
       .map { height: 240px; }
-	  .wrap { padding-top: 1rem; }
     }
-
-	/* Links in the page content */
-	main a {
-  		color: #6B6838;                   /* slightly darker olive, see note below */
-  		text-decoration: underline;
-  		text-decoration-thickness: 0.08em;
-  		text-underline-offset: 0.18em;    /* puts the line a bit below the letters so it looks lighter */
-	}	
-	main a:hover {
-  		text-decoration-thickness: 0.14em;
-	}
-
-	/* Visible outline for people who use the keyboard instead of a mouse */
-	a:focus-visible {
-  		outline: 2px solid #6B6838;
-  		outline-offset: 2px;
-  		border-radius: 2px;
-	}
-
-
-.hosted-by { display: flex; align-items: center; gap: 1rem; flex-wrap: wrap; margin-top: 1.5rem; }
-.hosted-by span { font-size: 0.85rem; letter-spacing: 0.08em; text-transform: uppercase; color: #6A6A65; }
-.hosted-by a { text-decoration: none; }
-.hosted-by img { display: block; height: 44px; width: auto; max-width: 100%; }
-
   </style>
 </head>
 <body>
@@ -214,8 +229,7 @@
     <header class="hero">
       <div>
         <h1>The 22nd Northeast Complex Fluids and Soft Matter Workshop</h1>
-		<p>Thursday, January 14, 2027 · Fiber Optics Research Building, Rutgers University · <a href="https://go.rutgers.edu/ncs22">go.rutgers.edu/ncs22</a>
-		</p>
+        <p>Thursday, January 14, 2027 · Fiber Optics Research Building, Rutgers University · <a href="https://go.rutgers.edu/ncs22">go.rutgers.edu/ncs22</a></p>
       </div>
     </header>
 
@@ -238,12 +252,21 @@
 
         <section id="registration">
           <h2>Registration</h2>
+          <figure class="photo">
+            <img src="ncs22-sample.jpg" alt="Clear film with NCS 22 printed in red, held with tweezers in a gloved hand"
+                 width="1200" height="800" loading="lazy">
+          </figure>
           <p>Please register using the <a href="https://forms.gle/ZSy7qa7GsWos3yUn8">registration form</a> by <strong>Thursday, December 31, 2026</strong>.</p>
           <p>Use the same form to:</p>
           <ul class="plain">
             <li>Submit a lightning talk</li>
             <li>Bring a poster and enter the student/postdoc poster competition</li>
             <li>Volunteer as a faculty or industry poster judge</li>
+          </ul>
+          <p>Student/postdoc posters will be eligible for these prizes:</p>
+          <ul class="plain">
+            <li><strong>Corning Poster Prizes</strong>: 1st ($200), 2nd ($100), 3rd ($50)</li>
+            <li><strong>Special NJ SAMPE Prize</strong> for a materials process student poster: $500 toward attendance and participation in the <a href="https://www.nasampe.org/events/EventDetails.aspx?id=1991646&group=">SAMPE 2027 Conference &amp; Exhibition</a></li>
           </ul>
         </section>
 
@@ -274,7 +297,7 @@
             <li>
               <div class="avatar">SK<img src="speakers/koynov.jpg" alt="" onerror="this.remove()"></div>
               <div><span class="name">Sara Koynov</span><br><span class="affil">Merck</span></div>
-			</li>
+            </li>
           </ul>
         </section>
 
@@ -293,7 +316,7 @@
             <div class="time">2:00 PM – 5:00 PM</div>
             <div class="event">Technical Presentations and Lightning Talks <span class="room">· Auditorium</span></div>
           </div>
-          <p class="muted" style="margin-top:1.5rem">More details will be posted soon!</p>
+          <p class="muted" style="margin-top: 1.5rem">More details will be posted soon!</p>
         </section>
 
         <section id="location">
@@ -302,8 +325,8 @@
              101 Bevier Road, Piscataway, NJ 08854<br>
              Busch Campus, Rutgers University</p>
           <iframe class="map" loading="lazy" title="Map of the Fiber Optics Research Building"
-            referrerpolicy="no-referrer-when-downgrade"
-            src="https://www.google.com/maps?q=Fiber+Optics+Research+Building,+101+Bevier+Road,+Piscataway,+NJ+08854&output=embed"></iframe>
+                  referrerpolicy="no-referrer-when-downgrade"
+                  src="https://www.google.com/maps?q=Fiber+Optics+Research+Building,+101+Bevier+Road,+Piscataway,+NJ+08854&output=embed"></iframe>
           <p class="muted"><a href="https://www.google.com/maps/search/?api=1&query=101+Bevier+Road+Piscataway+NJ+08854">Open in Google Maps</a> for directions.</p>
         </section>
 
@@ -321,12 +344,12 @@
 
         <footer>
           <p>For updates on NCS and future workshops, visit the <a href="https://www.northeastsoftmatter.org/">NCS website</a> and sign up for the mailing list there.</p>
-			<div class="hosted-by">
-			  <span>Hosted by</span>
-			  <a href="https://soe.rutgers.edu">
-			    <img src="rutgers-soe.png" alt="Rutgers–New Brunswick School of Engineering">
-			  </a>
-			</div>
+          <div class="hosted-by">
+            <span>Hosted by</span>
+            <a href="https://soe.rutgers.edu">
+              <img src="rutgers-soe.png" alt="Rutgers–New Brunswick School of Engineering">
+            </a>
+          </div>
         </footer>
       </main>
     </div>
